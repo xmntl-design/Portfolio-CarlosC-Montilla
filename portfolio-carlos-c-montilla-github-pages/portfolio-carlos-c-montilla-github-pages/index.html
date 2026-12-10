@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Portfolio • Carlos C. Montilla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+ :root{
+  --bg:#f7f7f4;
+  --surface:#ffffff;
+  --ink:#131311;
+  --ink-soft:#3d3d38;
+  --muted:#83837a;
+  --line:#e3e3db;
+  --accent:#b34724;
+  --radius:14px;
+  --font:"Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+ }
+ *{ box-sizing:border-box; }
+ html{ scroll-behavior:smooth; }
+ body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+ }
+ img{ display:block; max-width:100%; }
+ button{ font-family:inherit; cursor:pointer; }
+ ::selection{ background:var(--ink); color:var(--bg); }
+
+ .wrap{ max-width:1360px; margin:0 auto; padding:0 clamp(20px, 4.5vw, 56px); }
+
+ /* ---------- Hero ---------- */
+ .hero{ padding:clamp(56px, 9vw, 120px) 0 clamp(40px, 5vw, 64px); }
+ .hero-top{
+  display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+  padding-bottom:22px; border-bottom:1px solid var(--line);
+  font-size:12px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
+ }
+ .hero-top .dot{ color:var(--accent); }
+ h1{
+  margin:clamp(28px, 4vw, 48px) 0 0;
+  font-size:clamp(2rem, 7.4vw, 6.1rem);
+  font-weight:650; letter-spacing:-.035em; line-height:.98;
+ }
+ h1 .bullet{ color:var(--accent); font-weight:400; }
+ h1 .thin{ font-weight:400; color:var(--muted); }
+ .hero-sub{
+  display:flex; flex-wrap:wrap; gap:10px 40px; align-items:baseline;
+  margin-top:clamp(24px, 3.5vw, 40px);
+ }
+ .hero-loc{
+  margin:clamp(20px, 2.8vw, 32px) 0 0;
+  font-size:clamp(14px, 1.6vw, 17px); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--ink);
+  display:flex; align-items:center; gap:12px;
+ }
+ .hero-loc::before{
+  content:""; flex:none; width:34px; height:2px; background:var(--accent);
+ }
+ .hero-sub p{ margin:0; font-size:clamp(1.05rem, 1.6vw, 1.3rem); font-weight:500; color:var(--ink-soft); }
+ .hero-sub .count{ font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+ .hero-sub .count b{ color:var(--ink); font-weight:700; }
+
+ /* ---------- Filters ---------- */
+ .filters{
+  display:flex; flex-wrap:wrap; gap:8px;
+  padding:26px 0 8px;
+ }
+ .chip{
+  min-height:40px; padding:9px 18px;
+  border:1px solid var(--line); border-radius:999px;
+  background:transparent; color:var(--ink-soft);
+  font-size:14px; font-weight:550;
+  transition:border-color .25s, background .25s, color .25s;
+ }
+ .chip:hover{ border-color:var(--ink); color:var(--ink); }
+ .chip[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:#fff; }
+ .chip:focus-visible, .card:focus-visible, .close-btn:focus-visible, .nav-btn:focus-visible{
+  outline:2px solid var(--accent); outline-offset:3px;
+ }
+
+ /* ---------- Grid ---------- */
+ .grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(36px, 5vw, 72px) clamp(24px, 3.5vw, 48px);
+  padding:clamp(28px, 4vw, 48px) 0 clamp(72px, 9vw, 120px);
+ }
+ .card{
+  appearance:none; border:0; background:none; padding:0; text-align:left; width:100%;
+  color:inherit; display:block;
+ }
+ .card .frame{
+  display:block;
+  border-radius:var(--radius); overflow:hidden; background:#ececea;
+  aspect-ratio:4/3;
+ }
+ .card.wide{ grid-column:1 / -1; }
+ .card.wide .frame{ aspect-ratio:21/9; }
+ .card .frame img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform 1s cubic-bezier(.19,1,.22,1);
+ }
+ .card:hover .frame img, .card:focus-visible .frame img{ transform:scale(1.035); }
+ .card .meta{ display:block; padding-top:20px; }
+ .card .sector, .card .tags{ display:block; }
+ .card .row1{ display:flex; align-items:baseline; gap:14px; }
+ .card .idx{
+  font-size:13px; font-weight:700; letter-spacing:.08em; color:var(--accent);
+  font-variant-numeric:tabular-nums;
+ }
+ .card .name{
+  margin:0; font-size:clamp(1.55rem, 2.6vw, 2.15rem); font-weight:620; letter-spacing:-.02em; line-height:1.05;
+  display:inline;
+ }
+ .card .arrow{
+  display:inline-block; margin-left:10px; font-weight:500; color:var(--muted);
+  transition:transform .35s cubic-bezier(.19,1,.22,1), color .35s;
+ }
+ .card:hover .arrow{ transform:translate(3px,-3px); color:var(--ink); }
+ .card .sector{ margin:8px 0 0; font-size:15px; font-weight:500; color:var(--ink-soft); }
+ .card .tags{ margin:6px 0 0; font-size:12.5px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); }
+ .card[hidden]{ display:none; }
+ .empty{
+  grid-column:1 / -1; padding:64px 0; text-align:center;
+  font-size:17px; color:var(--muted);
+ }
+ .empty[hidden]{ display:none; }
+
+ /* reveal: content is never hidden by default; the animation only plays as each card enters */
+ .reveal.in{ animation:rise .8s cubic-bezier(.19,1,.22,1) both; }
+ @keyframes rise{ from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:none; } }
+
+ /* ---------- Footer ---------- */
+ footer{
+  border-top:1px solid var(--line);
+  padding:30px 0 42px;
+  display:flex; flex-wrap:wrap; gap:8px 32px; justify-content:space-between;
+  font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+ }
+ footer span b{ color:var(--ink); }
+
+ /* ---------- Detail overlay ---------- */
+ .overlay{
+  position:fixed; inset:0; z-index:60;
+  background:var(--bg);
+  overflow-y:auto; overscroll-behavior:contain;
+  opacity:0; pointer-events:none;
+  transition:opacity .35s ease;
+ }
+ .overlay.open{ opacity:1; pointer-events:auto; }
+ .overlay-inner{ max-width:1180px; margin:0 auto; padding:0 clamp(20px, 4.5vw, 56px) 90px; }
+ .ov-head{
+  position:sticky; top:0; z-index:5;
+  display:flex; justify-content:space-between; align-items:center; gap:16px;
+  padding:20px 0 16px;
+  background:linear-gradient(var(--bg) 82%, transparent);
+ }
+ .ov-head .crumb{ font-size:12px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+ .ov-head .crumb b{ color:var(--accent); font-weight:700; }
+ .close-btn{
+  width:48px; height:48px; min-height:48px; flex:none;
+  border:1px solid var(--line); border-radius:50%;
+  background:var(--surface); color:var(--ink);
+  font-size:19px; line-height:1;
+  display:grid; place-items:center;
+  transition:border-color .25s, transform .25s;
+ }
+ .close-btn:hover{ border-color:var(--ink); transform:rotate(90deg); }
+ .ov-title{
+  margin:clamp(18px, 3.5vw, 40px) 0 0;
+  font-size:clamp(2.6rem, 7vw, 5.2rem); font-weight:650; letter-spacing:-.03em; line-height:.98;
+ }
+ .ov-meta{ display:flex; flex-wrap:wrap; gap:10px 36px; margin-top:18px; align-items:baseline; }
+ .ov-meta .sector{ font-size:clamp(1.05rem, 1.6vw, 1.25rem); font-weight:500; color:var(--ink-soft); }
+ .ov-meta .tags{ font-size:12.5px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); }
+ .ov-story{
+  margin:clamp(26px, 4vw, 42px) 0 0; max-width:34em;
+  font-size:clamp(1.15rem, 2.1vw, 1.5rem); font-weight:500; line-height:1.52; letter-spacing:-.012em;
+  color:var(--ink-soft);
+ }
+ .ov-story p{ margin:0; }
+ .ov-story p + p{ margin-top:1em; }
+ .ov-contrib{
+  margin:clamp(30px, 4.5vw, 48px) 0 0; max-width:34em;
+ }
+ .ov-contrib h3{
+  margin:0 0 14px;
+  font-size:12.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--accent);
+ }
+ .ov-contrib p{
+  margin:0;
+  font-size:clamp(1.05rem, 1.8vw, 1.25rem); font-weight:500; line-height:1.6; letter-spacing:-.008em;
+  color:var(--ink-soft);
+ }
+ .ov-gallery{ margin-top:clamp(38px, 5vw, 60px); display:flex; flex-direction:column; gap:clamp(32px, 4.5vw, 54px); }
+ .ov-gallery figure{ margin:0; }
+ .ov-gallery figure img{ width:100%; height:auto; border-radius:var(--radius); background:#ececea; }
+ .ov-gallery figcaption{
+  display:flex; gap:12px; align-items:baseline;
+  padding:13px 2px 0;
+  font-size:14.5px; font-weight:500; line-height:1.45; color:var(--muted);
+ }
+ .ov-gallery figcaption .n{
+  flex:none; font-size:11.5px; font-weight:700; letter-spacing:.1em; color:var(--accent);
+  font-variant-numeric:tabular-nums;
+ }
+ .ov-gallery figure.narrow{ max-width:720px; }
+ .ov-gallery figure.story{ max-width:430px; }
+ .ov-gallery figure.web{ max-width:880px; }
+ .ov-gallery figure.plate img{
+  height:290px; object-fit:contain; padding:30px 36px;
+  background:var(--surface); border:1px solid var(--line);
+ }
+ .ov-gallery figure.plate.dark img{ background:var(--ink); border-color:var(--ink); }
+ .ov-gallery figure.plate.wide img{ height:180px; }
+ /* ---------- Extra carousel ---------- */
+ .ov-more{ margin-top:clamp(52px, 7vw, 84px); }
+ .ov-more[hidden]{ display:none; }
+ .ov-more-head{
+  display:flex; justify-content:space-between; align-items:flex-end; gap:16px;
+  border-top:1px solid var(--line); padding-top:26px; margin-bottom:22px;
+ }
+ .ov-more-head h3{
+  margin:0; font-size:clamp(1.5rem, 3vw, 2.1rem); font-weight:620; letter-spacing:-.02em; line-height:1.05;
+ }
+ .ov-more-head .count{
+  font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  font-variant-numeric:tabular-nums; white-space:nowrap; padding-bottom:4px;
+ }
+ .car-wrap{ position:relative; }
+ .car-track{
+  display:flex; gap:18px;
+  overflow-x:auto; overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none; -ms-overflow-style:none;
+  padding-bottom:4px;
+ }
+ .car-track::-webkit-scrollbar{ display:none; }
+ .car-slide{ flex:0 0 auto; width:min(480px, 84%); scroll-snap-align:start; margin:0; }
+ .car-slide .ph{
+  height:clamp(300px, 46vw, 430px);
+  border-radius:var(--radius); overflow:hidden; background:#ececea;
+  display:flex; align-items:center; justify-content:center;
+ }
+ .car-slide .ph img{ width:100%; height:100%; object-fit:contain; }
+ .car-slide.tall{ width:min(300px, 62%); }
+ .car-slide figcaption{
+  display:flex; gap:12px; align-items:baseline;
+  padding:13px 2px 0;
+  font-size:14.5px; font-weight:500; line-height:1.45; color:var(--muted);
+ }
+ .car-slide figcaption .n{
+  flex:none; font-size:11.5px; font-weight:700; letter-spacing:.1em; color:var(--accent);
+  font-variant-numeric:tabular-nums;
+ }
+ .car-btns{ display:flex; gap:10px; margin-top:20px; }
+ .car-btn{
+  width:48px; height:48px; min-height:48px; flex:none;
+  border:1px solid var(--line); border-radius:50%;
+  background:var(--surface); color:var(--ink);
+  font-size:17px; line-height:1;
+  display:grid; place-items:center;
+  transition:border-color .25s, opacity .25s;
+ }
+ .car-btn:hover{ border-color:var(--ink); }
+ .car-btn:disabled{ opacity:.32; cursor:default; }
+ .car-btn:disabled:hover{ border-color:var(--line); }
+ .car-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+ .ov-nav{
+  display:grid; grid-template-columns:1fr 1fr; gap:16px;
+  margin-top:clamp(48px, 7vw, 80px); border-top:1px solid var(--line); padding-top:28px;
+ }
+ .nav-btn{
+  min-height:56px; border:0; background:none; padding:6px 2px; text-align:left; color:var(--ink);
+ }
+ .nav-btn.next{ text-align:right; }
+ .nav-btn .dir{ display:block; font-size:11.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+ .nav-btn .name{ font-size:clamp(1.15rem, 2.2vw, 1.6rem); font-weight:620; letter-spacing:-.015em; }
+ .nav-btn:hover .name{ color:var(--accent); }
+ body.locked{ overflow:hidden; }
+
+ /* ---------- Responsive ---------- */
+ @media (max-width:680px){
+  .grid{ grid-template-columns:1fr; }
+  .card.wide .frame{ aspect-ratio:4/3; }
+  .hero-top .right{ display:none; }
+  .ov-nav{ grid-template-columns:1fr 1fr; }
+ }
+ @media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .reveal.in{ animation:none; }
+  .card .frame img, .overlay, .close-btn{ transition:none; }
+ }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+ <header class="hero">
+  <div class="hero-top">
+   <span>Case Studies</span>
+   <span>2025 — 2026</span>
+  </div>
+  <h1>Portfolio <span class="bullet" aria-hidden="true">•</span><br />Carlos C. Montilla</h1>
+  <p class="hero-loc">Rosarito – Tijuana – BC, MX</p>
+  <div class="hero-sub">
+   <p>Case studies — ten brands, one standard of design care.</p>
+   <span class="count"><b>10</b> projects &nbsp;·&nbsp; <b>142</b> pieces</span>
+  </div>
+
+  <nav class="filters" aria-label="Filter by type of work">
+   <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+   <button type="button" class="chip" data-filter="branding" aria-pressed="false">Branding</button>
+   <button type="button" class="chip" data-filter="redes" aria-pressed="false">Social</button>
+   <button type="button" class="chip" data-filter="pauta" aria-pressed="false">Paid Ads</button>
+   <button type="button" class="chip" data-filter="foto" aria-pressed="false">Photo</button>
+   <button type="button" class="chip" data-filter="video" aria-pressed="false">Video</button>
+   <button type="button" class="chip" data-filter="web" aria-pressed="false">Web</button>
+  </nav>
+ </header>
+
+ <main class="grid" id="grid">
+
+  <button type="button" class="card wide reveal" data-case="paneles" data-tags="branding pauta redes foto video" aria-haspopup="dialog">
+   <span class="frame"><img src="assets/paneles-hero.jpg" alt="PermaBASE ad by Paneles: panel in the rain, solid base for exteriors" fetchpriority="high" /></span>
+   <span class="meta">
+    <span class="row1"><span class="idx">01</span><span class="name">Paneles</span><span class="arrow" aria-hidden="true">↗</span></span>
+    <span class="sector">Construction Materials</span>
+    <span class="tags">Branding · Paid Ads · Social · Photo · Video</span>
+   </span>
+  </button>
+
+  <button type="button" class="card reveal" data-case="loreto" data-tags="branding redes video foto" aria-haspopup="dialog">
+   <span class="frame"><img src="assets/loreto-ballenas.jpg" alt="Hotel Loreto Palmar facade at sunset, with palm trees and Loreto's cobblestone street" /></span>
+   <span class="meta">
+    <span class="row1"><span class="idx">02</span><span class="name">Hotel Loreto Palmar</span><span class="arrow" aria-hidden="true">↗</span></span>
+    <span class="sector">Hospitality · Loreto</span>
+    <span class="tags">Branding · Social · Video · Photo</span>
+   </span>
+  </button>
+
+  <button type="button" class="card reveal" data-case="comfortdent" data-tags="branding redes video" aria-haspopup="dialog">
+   <span class="frame"><img src="assets/comfortdent-mockup.jpg" alt="Door and window vinyl mockup at the Comfortdent Experts location" /></span>
+   <span class="meta">
+    <span class="row1"><span class="idx">03</span><span class="name">Comfortdent Experts</span><span class="arrow" aria-hidden="true">↗</span></span>
+    <span class="sector">Dental Clinic · Tijuana</span>
+    <span class="tags">Branding · Social · Exterior · Video</span>
+   </span>
+  </button>
+
+  <button type="button" class="card reveal" data-case="fiesco" data-tags="branding redes web video" aria-haspopup="dialog">
+   <span class="frame"><img src="assets/fiesco-cover.jpg" alt="2026 Facebook cover for Fiesco, industrial machining company" style="object-position:right center" /></span>
+   <span class="meta">
+    <span class="row1"><span class="idx">04</span><span class="name">Fiesco</span><span class="arrow" aria-hidden="true">↗</span></span>
+    <span class="sector">Industrial Machining</span>
+    <span class="tags">Branding · Social · Web · Video</span>
+   </span>
+  </button>
+
+  <button type="button" class="card reveal" data-case="prodin" data-tags="foto redes video" aria-haspopup="dialog">
+   <span class="frame"><img src="assets/prodin-hero.png" alt="OK Accessories website hero, Prodin | OK" /></span>
+   <span class="meta">
+    <span class="row1"><span class="idx">05</span><span class="name">Prodin | OK</span><span class="arrow" aria-hidden="true">↗</span></span>
+    <span class="sector">E-commerce</span>
+    <span class="tags">Product photo · Social · Video</span>
+   </span>
+  </button>
+
+  <button type="button" class="card reveal" data-case="mogar" data-tags="branding redes pauta foto video" aria-haspopup="dialog">
+   <span class="frame"><img src="assets/mogar-5.jpg" alt="SPC flooring infographic ad by MOGAR, with the product's 5 layers" /></span>
+   <span class="meta">
+    <span class="row1"><span class="idx">06</span><span class="name">MOGAR</span><span class="arrow" aria-hidden="true">↗</span></span>
+    <span class="sector">Home Decor & Interiors · Telecom · Tijuana</span>
+    <span class="tags">Branding · Social · Paid Ads · Photo · Video</span>
+   </span>
+  </button>
+
+  <button type="button" class="card reveal" data-case="claudia" data-tags="branding redes video" aria-haspopup="dialog">
+   <span class="frame"><img src="assets/claudia-2.jpg" alt="Ad from August 2025 by Dr. Claudia Gallego, clinical allergy and immunology" /></span>
+   <span class="meta">
+    <span class="row1"><span class="idx">07</span><span class="name">Dr. Claudia Gallego</span><span class="arrow" aria-hidden="true">↗</span></span>
+    <span class="sector">Allergy & Immunology · Tijuana</span>
+    <span class="tags">Branding · Social · Video</span>
+   </span>
+  </button>
+
+  <button type="button" class="card reveal" data-case="mib" data-tags="branding pauta redes foto video" aria-haspopup="dialog">
+   <span class="frame"><img src="assets/mib-foto.jpg" alt="Edited photo from the Photo Bus series by MIB" /></span>
+   <span class="meta">
+    <span class="row1"><span class="idx">08</span><span class="name">MIB</span><span class="arrow" aria-hidden="true">↗</span></span>
+    <span class="sector">Services & Events</span>
+    <span class="tags">Branding · Paid Ads · Social · Photo · Video</span>
+   </span>
+  </button>
+
+  <button type="button" class="card reveal" data-case="ecc" data-tags="pauta redes foto video" aria-haspopup="dialog">
+   <span class="frame"><img src="assets/ecc-venta.jpg" alt="Customer on his new Ninja motorcycle in front of the Escondido Cycle Center sign" style="object-position:center 28%" /></span>
+   <span class="meta">
+    <span class="row1"><span class="idx">09</span><span class="name">Escondido Cycle Center</span><span class="arrow" aria-hidden="true">↗</span></span>
+    <span class="sector">Motorcycles · Baja California, Mexico</span>
+    <span class="tags">Paid Ads · Social · Photo · Video</span>
+   </span>
+  </button>
+
+  <button type="button" class="card wide reveal" data-case="drana" data-tags="branding redes web" aria-haspopup="dialog">
+   <span class="frame"><img src="assets/drana-tarjeta.jpg" alt="Mockup of the DRANA loyalty card, Dr. Ana Bernal's clinic" /></span>
+   <span class="meta">
+    <span class="row1"><span class="idx">10</span><span class="name">Dr. Ana Bernal — DRANA</span><span class="arrow" aria-hidden="true">↗</span></span>
+    <span class="sector">Aesthetic Medicine · Tijuana</span>
+    <span class="tags">Branding · Social · Web</span>
+   </span>
+  </button>
+
+  <p class="empty" id="empty" hidden>Nothing here with that filter.</p>
+ </main>
+
+ <footer>
+  <span><b>Portfolio • Carlos C. Montilla</b> · 2026</span>
+  <span>Design · Content · Paid Ads</span>
+ </footer>
+</div>
+
+<!-- Detail overlay -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle" hidden>
+ <div class="overlay-inner">
+  <div class="ov-head">
+   <span class="crumb">Case <b id="ovIdx">01</b> / 10</span>
+   <button type="button" class="close-btn" id="closeBtn" aria-label="Close case">✕</button>
+  </div>
+  <h2 class="ov-title" id="ovTitle"></h2>
+  <div class="ov-meta">
+   <span class="sector" id="ovSector"></span>
+   <span class="tags" id="ovTags"></span>
+  </div>
+  <div class="ov-story" id="ovStory"></div>
+  <section class="ov-contrib" id="ovContrib" aria-labelledby="ovContribTitle">
+   <h3 id="ovContribTitle">My Contribution</h3>
+   <p id="ovContribText"></p>
+  </section>
+  <div class="ov-gallery" id="ovGallery"></div>
+  <section class="ov-more" id="ovMore" hidden aria-label="More examples from this case">
+   <div class="ov-more-head">
+    <h3>More from this case</h3>
+    <span class="count" id="carCount">1 / 7</span>
+   </div>
+   <div class="car-wrap">
+    <div class="car-track" id="carTrack" tabindex="0" aria-label="Extra examples carousel"></div>
+   </div>
+   <div class="car-btns">
+    <button type="button" class="car-btn" id="carPrev" aria-label="Previous in carousel">←</button>
+    <button type="button" class="car-btn" id="carNext" aria-label="Next in carousel">→</button>
+   </div>
+  </section>
+  <div class="ov-nav">
+   <button type="button" class="nav-btn prev" id="prevBtn">
+    <span class="dir">← Previous</span>
+    <span class="name" id="prevName"></span>
+   </button>
+   <button type="button" class="nav-btn next" id="nextBtn">
+    <span class="dir">Next →</span>
+    <span class="name" id="nextName"></span>
+   </button>
+  </div>
+ </div>
+</div>
+
+<script>
+(function(){
+ "use strict";
+
+ var CASES = {
+  loreto: {
+   idx:"02", name:"Hotel Loreto Palmar", sector:"Hospitality · Loreto",
+   tags:"Branding · Social · Video · Photo",
+   contribution:"The line was built from the place itself: paradise, the sunset, and the connection with the sea. Sand, blue, and white colors to convey the Baja vibe, elegant and clear headlines, and a trustworthy brand voice that invites you to share the joy and peace. I designed the line from the brand story and built the templates and content in collaboration with the account's community manager, and visits went up in the low season with improvised campaigns.",
+   story:["A hotel isn't sold with a pretty photo: it's sold with the feeling of being there. For Loreto Palmar, we built that feeling with paid ads, content, and video made from the hotel's own material and its surroundings, from the whale to the sunset.", "Design turns the landscape into the hotel's best calling card and makes the brand feel as alive as the place."],
+   images:[
+    { src:"assets/loreto-ballenas.jpg", alt:"Hotel Loreto Palmar facade at sunset, with palm trees and Loreto's cobblestone street", caption:"Whale season — the draw no stock photo can imitate." },
+    { src:"assets/loreto-post-marzo.jpg", alt:"Post from March 2026 for the social media of Hotel Loreto Palmar", caption:"March 2026 post — the current graphic line.", kind:"narrow" },
+    { src:"assets/loreto-logo.png", alt:"Logotipo by Hotel Loreto Palmar", caption:"The hotel's identity — the starting point for everything." },
+    { src:"assets/loreto-ads1.jpg", alt:"Ad from January 2026 by Hotel Loreto Palmar", caption:"January 2026 paid ad: the hotel, straight to the feed.", kind:"narrow" },
+    { src:"assets/loreto-post-feb.jpg", alt:"Post from February 2026 for the social media of Hotel Loreto Palmar", caption:"February 2026: the same voice, one month later.", kind:"narrow" },
+    { src:"assets/loreto-ads-reel.jpg", alt:"Ad reel cover for Hotel Loreto Palmar", caption:"The reel cover: from static ad to motion.", kind:"story" }
+   ],
+   extras:[
+    { src:"assets/loreto-extra-1.jpg", alt:"Ad from January 2026 by Hotel Loreto Palmar", caption:"Ad, January 2026." },
+    { src:"assets/loreto-extra-3.jpg", alt:"Post from March 2026 by Hotel Loreto Palmar", caption:"Post, March 2026." },
+    { src:"assets/loreto-extra-4.jpg", alt:"Post from January 2026 by Hotel Loreto Palmar", caption:"Post, January 2026." },
+    { src:"assets/loreto-extra-5.jpg", alt:"Whale photo taken on February 10, 2026 for Hotel Loreto Palmar", caption:"Original whale photo, February 10, 2026." },
+    { src:"assets/loreto-extra-6.png", alt:"Banner web 2026 by Hotel Loreto Palmar", caption:"2026 web banner." },
+    { src:"assets/loreto-extra-7.png", alt:"Ad in Portrait format September 2025 by Hotel Loreto Palmar", caption:"Portrait ad, September 2025." }
+   ]
+  },
+  comfortdent: {
+   idx:"03", name:"Comfortdent Experts", sector:"Dental Clinic · Tijuana",
+   tags:"Branding · Social · Exterior · Video",
+   contribution:"Patients crossing the border look for two things at once: a premium experience and a competitive price, and the line had to say both. Gold and beige tones that convey preferential, luxurious treatment, applied to everything: the location's digital and outdoor advertising, windows, doors, ads, parking, and print, with the copy adapted using my English (C2). I designed that line in collaboration with the account's community manager, and quotes and website visits went up.",
+   story:["A clinic that sees patients from the United States can't look improvised, not at the door and not in the feed. For Comfortdent, we built the full brand, from the logo to the window vinyl, and brought it to life on social media with the confidence of a clinic that accepts American insurance.", "Design makes the door, the feed, and the clinic speak the same language."],
+   images:[
+    { src:"assets/comfortdent-mockup.jpg", alt:"Door and window vinyl mockup at the Comfortdent Experts location", caption:"The brand applied to the location: door and window vinyl." },
+    { src:"assets/comfortdent-giftcard.jpg", alt:"2026 gift card mockup of Comfortdent Experts", caption:"The 2026 gift card: the identity turned into a gift." },
+    { src:"assets/comfortdent-logo.png", alt:"Logo of Comfortdent Experts in its color version and its version in white on blue", caption:"The clinic's main logo.", kind:"narrow" },
+    { src:"assets/comfortdent-isotipo.png", alt:"Isotype of Comfortdent Experts, the brand symbol without the name", caption:"The symbol alone: the brand works without the name.", kind:"plate" },
+    { src:"assets/comfortdent-ago.jpg", alt:"Ad from August 2025 by Comfortdent Experts", caption:"August 2025 ad, final version V4.", kind:"narrow" },
+    { src:"assets/comfortdent-alt.jpg", alt:"Valentine's Day ad February 2026 by Comfortdent Experts", caption:"Valentine's Day ad, February 2026: 20% off double teeth whitening.", kind:"narrow" }
+   ],
+   extras:[
+    { src:"assets/comfortdent-extra-1.jpg", alt:"Ad from September 2025 by Comfortdent Experts", caption:"Monthly ad, September 2025." },
+    { src:"assets/comfortdent-extra-2.jpg", alt:"Ad from October 2025 by Comfortdent Experts", caption:"Monthly ad, October 2025." },
+    { src:"assets/comfortdent-extra-3.jpg", alt:"Extra ad November 2025 by Comfortdent Experts", caption:"Extra ad, November 2025." },
+    { src:"assets/comfortdent-extra-4.jpg", alt:"Flat design of the 2026 gift card by Comfortdent Experts", caption:"2026 gift card, flat design." },
+    { src:"assets/comfortdent-extra-5.jpg", alt:"Full location mockup of Comfortdent Experts, Light v2 version", caption:"Full location mockup, Light v2." },
+    { src:"assets/comfortdent-extra-6.jpg", alt:"Window mockup at the Comfortdent Experts location, Light v2 version", caption:"Location window mockup, Light v2." },
+    { src:"assets/comfortdent-extra-7.jpg", alt:"TDP project mockup of Comfortdent Experts, Light v2 version", caption:"TDP project mockup, Light v2." }
+   ]
+  },
+  paneles: {
+   idx:"01", name:"Paneles", sector:"Construction Materials",
+   tags:"Branding · Paid Ads · Social · Photo · Video",
+   contribution:"I decided every piece should talk about results, not panels: big headlines, photos of the products in action, and bold, high-impact color blocks. I wanted the people who pay for the material to see right away what they get from it. I built the line from the brand story, with its templates and content, in collaboration with the account's community manager, and visits to the store and overall product sales went up.",
+   story:["Selling drywall panels means selling trust to the people who build. With Paneles, the design puts the product and its installation front and center, with the same graphic system across feed, Story, original photography, and video, so the brand is recognizable in every piece.", "A brand that looks as solid and professional as the work it sells."],
+   images:[
+    { src:"assets/paneles-hero.jpg", alt:"PermaBASE ad by Paneles: panel in the rain, solid base for exteriors", caption:"PermaBASE in the rain, March 2026: a solid base for exteriors.", kind:"narrow" },
+    { src:"assets/paneles-foto.jpg", alt:"Photo of stacks of construction panels in the Paneles warehouse", caption:"Original photo from the September 2025 shoot." },
+    { src:"assets/paneles-ad-marzo.jpg", alt:"Ad from March 2026 by Paneles", caption:"March 2026, the most recent month.", kind:"narrow" },
+    { src:"assets/paneles-logo.png", alt:"Logo of Paneles", caption:"The logo, no outline, ready for anything.", kind:"plate" },
+    { src:"assets/paneles-abr1.jpg", alt:"Ad from April 2025 by Paneles in square format", caption:"April 2025: where the paid ads began.", kind:"narrow" },
+    { src:"assets/paneles-abr-story.jpg", alt:"Ad from April 2025 by Paneles in vertical format for Stories", caption:"The same message, vertical, for Stories.", kind:"story" },
+    { src:"assets/paneles-feb.jpg", alt:"Ad from February 2026 by Paneles", caption:"February 2026: almost a year later, the consistency.", kind:"narrow" }
+   ],
+   extras:[
+    { src:"assets/paneles-extra-1.jpg", alt:"Ad from April 2025 by Paneles in Story format", caption:"Story ad, April 2025." },
+    { src:"assets/paneles-extra-2.jpg", alt:"Ad from May 2025 by Paneles", caption:"Ad, May 2025." },
+    { src:"assets/paneles-extra-3.jpg", alt:"Ad K-Flex July 2025 by Paneles in Story format", caption:"K-Flex Story ad, July 2025." },
+    { src:"assets/paneles-extra-4.jpg", alt:"Ad from August 2025 by Paneles", caption:"Ad, August 2025." },
+    { src:"assets/paneles-extra-5.jpg", alt:"Photo from the shoot in September 2025 by Paneles", caption:"Original photo, September 2025." },
+    { src:"assets/paneles-extra-6.jpg", alt:"Photo from the shoot in September 2025 by Paneles", caption:"Original photo, September 2025." },
+    { src:"assets/paneles-extra-7.jpg", alt:"Ad from December 2025 by Paneles", caption:"Ad, December 2025." }
+   ]
+  },
+  prodin: {
+   idx:"05", name:"Prodin | OK", sector:"E-commerce",
+   tags:"Product photo · Social · Video",
+   contribution:"I took all the photographs of their products to build the official catalog, and from there came the content library for their social media. On those photos I built the design line: big, modern headlines with solid color blocks and high contrast, and I translated it to retail and outdoor ads. I worked on it in collaboration with the account's community manager, and product sales at DAX went up.",
+   story:["In e-commerce, the photo is the product, but a brand doesn't live on photos alone. For OK Accessories, we photographed the catalog line by line, with the same treatment for every SKU, and took the brand beyond the feed, all the way to the DAX stores, where its products are sold.", "Design makes every product look desirable and the brand recognizable on any screen, from the phone to the bus."],
+   images:[
+    { src:"assets/prodin-hero.png", alt:"OK Accessories website hero, Prodin | OK", caption:"OK Accessories website hero, 2025.", kind:"web" },
+    { src:"assets/prodin-cherryblossom.jpg", alt:"Product photo from the CherryBlossom line by Prodin | OK", caption:"Product photo, CherryBlossom line.", kind:"narrow" },
+    { src:"assets/prodin-redes-feb.jpg", alt:"Post from February 2026 for the social media of Prodin | OK", caption:"February 2026, week 1: the weekly consistency.", kind:"narrow" },
+    { src:"assets/prodin-logo.png", alt:"Logo of Prodin, with the tagline 'The best for your care'", caption:"The Prodin brand.", kind:"plate" },
+    { src:"assets/prodin-cala.jpg", alt:"Product photo from the Cala line by Prodin | OK", caption:"Product photo, Cala line.", kind:"narrow" },
+    { src:"assets/prodin-poshmellow.jpg", alt:"Product photo from the Poshmellow line by Prodin | OK", caption:"Product photo, Poshmellow line.", kind:"narrow" },
+    { src:"assets/prodin-may.jpg", alt:"Post from May 2025 for the social media of Prodin | OK", caption:"May 2025: the first weekly delivery.", kind:"narrow" },
+    { src:"assets/prodin-jun.jpg", alt:"Post from June 2025 for the social media of Prodin | OK in vertical format", caption:"June 2025, week 3, in Portrait format.", kind:"narrow" },
+    { src:"assets/prodin-dax-1.jpg", alt:"Cherry Blossom 3D lashes ad by OK Accessories in DAX magazine, Q3 2025", caption:"DAX magazine, Q3 2025: Cherry Blossom ad, 3D lashes." },
+    { src:"assets/prodin-dax-2.jpg", alt:"Buen Fin 2025 web hero by OK Accessories for DAX stores: 'Discover your hair's potential'", caption:"Buen Fin 2025: web hero, 'Discover your hair's potential'.", kind:"web" },
+    { src:"assets/prodin-dax-3.jpg", alt:"Vertical ad by OK Accessories for bus, DAX stores", caption:"62×87 bus ad for DAX stores.", kind:"story" }
+   ],
+   extras:[
+    { src:"assets/prodin-extra-1.jpg", alt:"Product photo from the Cala line by Prodin | OK", caption:"Product photo, Cala." },
+    { src:"assets/prodin-extra-2.jpg", alt:"Product photo from the CherryBlossom line by Prodin | OK", caption:"Product photo, CherryBlossom." },
+    { src:"assets/prodin-extra-3.jpg", alt:"Product photo from the Poshmellow line by Prodin | OK", caption:"Product photo, Poshmellow." },
+    { src:"assets/prodin-extra-4.jpg", alt:"Product photo from the FreeStyle line by Prodin | OK", caption:"Product photo, FreeStyle." },
+    { src:"assets/prodin-extra-5.jpg", alt:"Product photo from the blossom line by Prodin | OK", caption:"Product photo, blossom." },
+    { src:"assets/prodin-extra-6.jpg", alt:"Product photo from the Stylin' line by Prodin | OK", caption:"Product photo, Stylin'." },
+    { src:"assets/prodin-extra-7.jpg", alt:"Social media ad from January 2026 by Prodin | OK", caption:"Social media ad, January 2026." }
+   ]
+  },
+  ecc: {
+   idx:"09", name:"Escondido Cycle Center", sector:"Motorcycles · Baja California, Mexico",
+   tags:"Paid Ads · Social · Photo · Video",
+   contribution:"When I arrived, Escondido had no defined line, and that was the first thing I built: a high-impact line in red and black, designed to connect with the rider community. For UGC and videos, the rule was simple: the rider experience first, products second. I built the line, the templates, and the content in collaboration with the account's community manager, and sales went up in the low season.",
+   story:["A motorcycle isn't sold with specs: it's sold with the photo of the customer on it in front of the store. At Escondido Cycle Center, we combined product photography of the 2026 models, real sales photos, and social media management, so the dealership looks like what it is: the place where rides begin.", "Design puts riders at the center."],
+   images:[
+    { src:"assets/ecc-venta.jpg", alt:"Customer on his new Ninja motorcycle in front of the Escondido Cycle Center sign", caption:"A customer on his white Ninja, in front of the store sign.", kind:"narrow" },
+    { src:"assets/ecc-suzuki-alt.jpg", alt:"Front close-up of a Suzuki GSX-R600Z 2026 at Escondido Cycle Center", caption:"Suzuki GSX-R600Z 2026, front close-up." },
+    { src:"assets/ecc-logo.png", alt:"Logo of Escondido Cycle Center, with a motocross rider in red", caption:"The ECC logo.", kind:"plate" },
+    { src:"assets/ecc-jun.jpg", alt:"Ad from June 2025 by Escondido Cycle Center", caption:"June 2025 ad, the start of the paid ads.", kind:"narrow" },
+    { src:"assets/ecc-post-enero.jpg", alt:"Post from January 2026 for the social media of Escondido Cycle Center", caption:"January post: social media fired up for the year.", kind:"narrow" },
+    { src:"assets/ecc-post-feb.jpg", alt:"Post from February 2026 for the social media of Escondido Cycle Center", caption:"February 2026: the presence continues month after month.", kind:"narrow" },
+    { src:"assets/ecc-kawasaki-alt.jpg", alt:"Front close-up of a Kawasaki Z H2 SE ABS 2026 at Escondido Cycle Center", caption:"Kawasaki Z H2 SE ABS 2026, front close-up." }
+   ],
+   extras:[
+    { src:"assets/ecc-extra-1.jpg", alt:"Sales photo August 2025 at Escondido Cycle Center", caption:"Sales photo, August 2025." },
+    { src:"assets/ecc-extra-2.jpg", alt:"Sales photo August 2025 at Escondido Cycle Center", caption:"Sales photo, August 2025." },
+    { src:"assets/ecc-extra-3.jpg", alt:"Ad from June 2025 by Escondido Cycle Center in Portrait format", caption:"Portrait ad, June 2025." },
+    { src:"assets/ecc-extra-4.jpg", alt:"Post from January 2026 by Escondido Cycle Center", caption:"Post, January 2026." },
+    { src:"assets/ecc-extra-5.jpg", alt:"Post from January 2026 by Escondido Cycle Center", caption:"Post, January 2026." },
+    { src:"assets/ecc-extra-6.jpg", alt:"Post from February 2026 by Escondido Cycle Center", caption:"Post, February 2026." },
+    { src:"assets/ecc-extra-7.jpg", alt:"Post from March 2026 by Escondido Cycle Center", caption:"Post, March 2026." }
+   ]
+  },
+  fiesco: {
+   idx:"04", name:"Fiesco", sector:"Industrial Machining",
+   tags:"Branding · Social · Web · Video",
+   contribution:"In industrial machining, the smallest details are the ones that make the difference, and that's what I decided to show. I worked with macro photography scenes to highlight the definition and texture of the materials Fiesco produced. I built the line, the templates, and the content in collaboration with the account's community manager, and sales through Meta Ads went up.",
+   story:["Industrial machining isn't seen, it's felt: precision, metal, zero tolerance. For Fiesco, a machining company in Tecate, we built the brand, service icons, and a campaign in Spanish and English that explains what they do straight to the point.", "The brand shows the same care as the parts Fiesco makes."],
+   images:[
+    { src:"assets/fiesco-cover.jpg", alt:"2026 Facebook cover for Fiesco, industrial machining company", caption:"2026 Facebook cover: the brand leading on social." },
+    { src:"assets/fiesco-mapa.jpg", alt:"Fiesco branch map for its website", caption:"Branch map v4, made for the web." },
+    { src:"assets/fiesco-logo.png", alt:"Logo of Fiesco in white on a dark background", caption:"The Fiesco logo.", kind:"plate dark" },
+    { src:"assets/fiesco-iconos.png", alt:"2026 web icon for Fiesco: a gear next to a machining spindle", caption:"2026 web icons: every service, a symbol.", kind:"plate" },
+    { src:"assets/fiesco-sep.jpg", alt:"Piece from September 2025 from the Fiesco campaign", caption:"September 2025: the first month of the campaign.", kind:"narrow" },
+    { src:"assets/fiesco-oct.jpg", alt:"Piece from October 2025 from the Fiesco campaign", caption:"October 2025: the campaign continues.", kind:"narrow" },
+    { src:"assets/fiesco-mar.jpg", alt:"Piece from March 2026 from the Fiesco campaign", caption:"March 2026, the most recent month.", kind:"narrow" }
+   ],
+   extras:[
+    { src:"assets/fiesco-extra-1.jpg", alt:"Ad from September 2025 by Fiesco", caption:"Ad, September 2025." },
+    { src:"assets/fiesco-extra-2.jpg", alt:"Ad from October 2025 by Fiesco", caption:"Ad, October 2025." },
+    { src:"assets/fiesco-extra-3.jpg", alt:"Ad from November 2025 by Fiesco", caption:"Ad, November 2025." },
+    { src:"assets/fiesco-extra-4.jpg", alt:"Vertical ad December 2025 by Fiesco", caption:"Vertical ad, December 2025.", kind:"tall" },
+    { src:"assets/fiesco-extra-5.jpg", alt:"Vertical ad January 2026 by Fiesco", caption:"Ad, January 2026.", kind:"tall" },
+    { src:"assets/fiesco-extra-6.jpg", alt:"Ad from March 2026 by Fiesco", caption:"Ad, March 2026." },
+    { src:"assets/fiesco-extra-7.jpg", alt:"Ad from March 2026 by Fiesco in Landscape format", caption:"Landscape ad, March 2026." }
+   ]
+  },
+  mogar: {
+   idx:"06", name:"MOGAR", sector:"Home Decor & Interiors · Telecom · Tijuana",
+   tags:"Branding · Social · Paid Ads · Photo · Video",
+   contribution:"I worked on two independent lines, each with its own logic: for interiors, results come first and headlines don't steal the spotlight; for telecom, it's the other way around, headlines and ideas first. I built both lines from the brand story, with their templates and content, in collaboration with the account's community manager.",
+   story:["MOGAR has two lines and one brand: décor and interior design on one side, telecom on the other. Design brings both together under the same identity, from the SPC flooring infographic ad to the internet promo, so customers recognize MOGAR in any format.", "A brand as versatile and reliable as its services."],
+   images:[
+    { src:"assets/mogar-1.png", alt:"Logo of Mogar Decor: M monogram in blue gradient inside a circle", caption:"Logo of Mogar Decor: M monogram in blue gradient inside a circle.", kind:"plate" },
+    { src:"assets/mogar-2.jpg", alt:"Extra ad December 2025 by MOGAR", caption:"Extra ad December 2025.", kind:"narrow" },
+    { src:"assets/mogar-3.jpg", alt:"Ad from persianas by MOGAR, January 2026", caption:"1x1 blinds ad, January 2026: custom installation.", kind:"narrow" },
+    { src:"assets/mogar-4.jpg", alt:"Ad from the SPC flooring promo by MOGAR, January 2026", caption:"1x1 ad from the SPC flooring promo, January 2026.", kind:"narrow" },
+    { src:"assets/mogar-5.jpg", alt:"SPC flooring infographic ad by MOGAR, February 2026, with the product's 5 layers", caption:"SPC flooring infographic ad, February 2026: the product's 5 layers.", kind:"narrow" },
+    { src:"assets/mogar-swap-6.jpg", alt:"Blinds ad by MOGAR: the change your windows need", caption:"Blinds, January 2026: the change your windows need.", kind:"narrow" },
+    { src:"assets/mogar-swap-7.jpg", alt:"Vertical wallpaper ad by MOGAR: your walls, a new story", caption:"Wallpaper, February 2026: your walls, a new story.", kind:"story" }
+   ],
+   extras:[
+    { src:"assets/mogar-extra-1.jpg", alt:"Ad from SPC flooring by MOGAR, January 2026", caption:"SPC flooring ad, January 2026: style that lasts, with installation and baseboard included." },
+    { src:"assets/mogar-extra-2.jpg", alt:"Ad in Story format blinds by MOGAR, January 2026", caption:"Ad in Story format blinds, January 2026.", kind:"tall" },
+    { src:"assets/mogar-extra-3.jpg", alt:"Ad from the SPC flooring promo by MOGAR, January 2026", caption:"1x1 ad from the SPC flooring promo, January 2026." },
+    { src:"assets/mogar-extra-4.jpg", alt:"Extra ad December 2025 by MOGAR", caption:"Extra ad December 2025." },
+    { src:"assets/mogar-extra-5.jpg", alt:"Ad from Mogar Telecom, July 2025", caption:"1x1 ad from Mogar Telecom, July 2025." },
+    { src:"assets/mogar-extra-6.jpg", alt:"Ad from the SPC flooring promo by MOGAR, January 2026", caption:"1x1 ad from the SPC flooring promo, January 2026." },
+    { src:"assets/mogar-extra-7.jpg", alt:"Ad from Mogar Decor, February 2026", caption:"Ad from Mogar Decor, February 2026." }
+   ]
+  },
+  claudia: {
+   idx:"07", name:"Dr. Claudia Gallego", sector:"Allergy & Immunology · Tijuana",
+   tags:"Branding · Social · Video",
+   contribution:"My guiding rule was that nothing should feel cold: white and green to convey cleanliness and professionalism, yellow-green contrasts and sharp photos, so everything would feel human. The logo already existed, in turquoise and navy; I designed the content line from the brand story and built the templates and content in collaboration with the account's community manager, and social media visits went up.",
+   story:["Health isn't sold by shouting, it's sold with trust. For Dr. Claudia Gallego, a clinical allergist and immunologist, we built an identity in turquoise and navy that explains conditions and seasonal topics with clarity and calm.", "Design makes medical information feel close, and the doctor look like what she is."],
+   images:[
+    { src:"assets/claudia-1.png", alt:"Logo of Dr. Claudia Gallego: dandelion in turquoise and name in navy blue", caption:"Logo of Dr. Claudia Gallego: dandelion in turquoise and name in navy blue.", kind:"plate wide" },
+    { src:"assets/claudia-2.jpg", alt:"Ad from August 2025 by Dr. Claudia Gallego", caption:"1x1 ad from August 2025, first month of the campaign.", kind:"narrow" },
+    { src:"assets/claudia-3.jpg", alt:"Ad from September 2025 by Dr. Claudia Gallego", caption:"1x1 ad from September 2025.", kind:"narrow" },
+    { src:"assets/claudia-4.jpg", alt:"Ad from October 2025 by Dr. Claudia Gallego about dermatitis", caption:"1x1 ad from October 2025: dermatitis shouldn't make you hide your skin.", kind:"narrow" },
+    { src:"assets/claudia-5.jpg", alt:"Ad for Instagram November 2025 by Dr. Claudia Gallego", caption:"Ad for Instagram November 2025.", kind:"narrow" },
+    { src:"assets/claudia-6.jpg", alt:"Ad from December 2025 by Dr. Claudia Gallego", caption:"1x1 ad from December 2025.", kind:"narrow" },
+    { src:"assets/claudia-7.jpg", alt:"Ad from January 2026 by Dr. Claudia Gallego: winter tips", caption:"1x1 ad from January 2026: winter tips.", kind:"narrow" }
+   ],
+   extras:[
+    { src:"assets/claudia-extra-1.jpg", alt:"Ad from February 2026 by Dr. Claudia Gallego", caption:"1x1 ad from February 2026." },
+    { src:"assets/claudia-extra-2.jpg", alt:"Ad from March 2026 by Dr. Claudia Gallego", caption:"1x1 ad from March 2026, most recent month on record." },
+    { src:"assets/claudia-extra-3.jpg", alt:"Ad for Instagram November 2025 by Dr. Claudia Gallego", caption:"Ad for Instagram November 2025." },
+    { src:"assets/claudia-extra-4.jpg", alt:"Ad in Story format October 2025 by Dr. Claudia Gallego", caption:"Ad in Story format October 2025.", kind:"tall" },
+    { src:"assets/claudia-extra-5.jpg", alt:"Ad for Instagram December 2025 by Dr. Claudia Gallego", caption:"Ad for Instagram December 2025." },
+    { src:"assets/claudia-extra-6.jpg", alt:"Ad for Instagram January 2026 by Dr. Claudia Gallego", caption:"Ad for Instagram January 2026." },
+    { src:"assets/claudia-extra-7.png", alt:"Ad from February 2026 by Dr. Claudia Gallego", caption:"1x1 ad from February 2026." }
+   ]
+  },
+  mib: {
+   idx:"08", name:"MIB", sector:"Services & Events",
+   tags:"Branding · Paid Ads · Social · Photo · Video",
+   contribution:"MIB doesn't sell a trip, it sells a promise, and the whole line was built around that. I designed the service as premium, with black blocks that highlight the service providers and the vehicles used. For the ads, I asked the videographer to reshoot several scenes, to make better use of the content in each piece, and I worked on the line in collaboration with the account's community manager. Online reservations went up.",
+   story:["Some brands don't need a campaign, they need to always be there. With MIB, the same graphic system adapts to every format — feed, Story, Portrait, and Landscape — so the brand never disappears from its customers' feeds.", "Design turns a transportation service into a brand you recognize at first sight."],
+   images:[
+    { src:"assets/mib-foto.jpg", alt:"Edited photo from the Photo Bus series by MIB", caption:"Original edited photo, Photo Bus series." },
+    { src:"assets/mib-marzo.jpg", alt:"Post from March 2026 for the social media of MIB", caption:"March 2026: the current graphic line.", kind:"narrow" },
+    { src:"assets/mib-logo.png", alt:"Logo of MIB in white on a dark background: Worldwide Chauffeured Services", caption:"The MIB logo.", kind:"plate dark" },
+    { src:"assets/mib-feb.jpg", alt:"Piece from February 2026 from the MIB monthly series", caption:"February 2026, another piece in the monthly series.", kind:"narrow" },
+    { src:"assets/mib-may.jpg", alt:"Services ad from May 2025 by MIB in square format", caption:"May 2025: the first services campaign.", kind:"narrow" },
+    { src:"assets/mib-may-story.jpg", alt:"Services ad from May 2025 by MIB in Story format", caption:"The same ad, in Story format.", kind:"story" },
+    { src:"assets/mib-jun.jpg", alt:"Services ad from June 2025 by MIB", caption:"June 2025: the paid ads continue the following month.", kind:"narrow" }
+   ],
+   extras:[
+    { src:"assets/mib-extra-1.jpg", alt:"Services ad from June 2025 by MIB in Story format", caption:"Services ad, June 2025, Story." },
+    { src:"assets/mib-extra-2.jpg", alt:"Services ad from May 2025 by MIB", caption:"Services ad, May 2025." },
+    { src:"assets/mib-extra-3.jpg", alt:"Services ad from May 2025 by MIB in Landscape format", caption:"Services ad, May 2025, Landscape." },
+    { src:"assets/mib-extra-4.jpg", alt:"Services ad from April 2025 by MIB", caption:"Services ad, April 2025." },
+    { src:"assets/mib-extra-5.jpg", alt:"Post from March 2026 for the social media of MIB", caption:"Social media, March 2026." },
+    { src:"assets/mib-extra-6.jpg", alt:"Post from February 2026 for the social media of MIB", caption:"Social media, February 2026." },
+    { src:"assets/mib-extra-7.jpg", alt:"Edited photo from the Photo Bus series by MIB", caption:"Edited photo, Photo Bus." }
+   ]
+  },
+  drana: {
+   idx:"10", name:"Dr. Ana Bernal — DRANA", sector:"Aesthetic Medicine · Tijuana",
+   tags:"Branding · Social · Web",
+   contribution:"People who invest in their health and beauty aren't looking for an ad, they're looking for trust. That's why the line was built on the premium experience of aesthetic medicine, with clean designs and \"high fashion\" photos, always with a warm tone. I designed the line from the brand story and built the templates and content in collaboration with the account's community manager, and quotes through Meta went up.",
+   story:["In aesthetic medicine, trust is built with elegance and consistency. For Dr. Ana Bernal, the DRANA brand presents Botox, lips, Profhilo, and non-surgical treatments with the same gold-and-black identity in every piece.", "The brand lives up to what it offers."],
+   images:[
+    { src:"assets/drana-tarjeta.jpg", alt:"Mockup of the DRANA loyalty card, Dr. Ana Bernal's clinic", caption:"Loyalty card mockup." },
+    { src:"assets/drana-feb.jpg", alt:"Ad from February 2026 by DRANA, non-surgical aesthetic medicine", caption:"Ad from February 2026.", kind:"narrow" },
+    { src:"assets/drana-logo.png", alt:"DA monogram, the DRANA logo", caption:"The DA monogram, the base of the brand.", kind:"plate" },
+    { src:"assets/drana-ene.jpg", alt:"Ad from January 2026 by DRANA", caption:"January 2026 ad: the monthly series continues.", kind:"narrow" },
+    { src:"assets/drana-web.jpg", alt:"Top of Dr. Ana Bernal's website, aesthetic medicine in Tijuana", caption:"The website: non-surgical aesthetic medicine.", kind:"web" },
+    { src:"assets/drana-swap-1.jpg", alt:"Vertical piece from March 2026 by DRANA: Youth is also strategy, with the DA monogram", caption:"March 2026: youth is also strategy, with the DA monogram in gold.", kind:"story" },
+    { src:"assets/drana-banner.jpg", alt:"Banner Facebook by DRANA, Dr. Ana Bernal's clinic", caption:"Facebook banner: the brand leading on social." }
+   ],
+   extras:[
+    { src:"assets/drana-extra-1.jpg", alt:"Ad from April 2025 by DRANA", caption:"Ad, April 2025." },
+    { src:"assets/drana-extra-2.jpg", alt:"Ad from Botox May 2025 by DRANA", caption:"Botox ad, May 2025." },
+    { src:"assets/drana-extra-3.png", alt:"Ad from Botox July 2025 by DRANA", caption:"Botox ad, July 2025." },
+    { src:"assets/drana-extra-4.jpg", alt:"Ad from August 2025 by DRANA", caption:"Ad, August 2025." },
+    { src:"assets/drana-extra-5.jpg", alt:"Ad from November 2025 by DRANA", caption:"Ad, November 2025." },
+    { src:"assets/drana-extra-6.jpg", alt:"Ad from January 2026 by DRANA", caption:"Ad, January 2026." },
+    { src:"assets/drana-extra-7.jpg", alt:"Ad from February 2026 by DRANA", caption:"Ad, February 2026." }
+   ]
+  }
+ };
+ var ORDER = ["paneles","loreto","comfortdent","fiesco","prodin","mogar","claudia","mib","ecc","drana"];
+
+ /* ---------- Reveal on scroll ---------- */
+ var revealEls = document.querySelectorAll(".reveal");
+ function revealAll(){
+  revealEls.forEach(function(el){ el.classList.add("in"); });
+ }
+ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  var io = new IntersectionObserver(function(entries){
+   entries.forEach(function(e){
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+   });
+  }, { threshold: 0.05, rootMargin: "0px 0px 12% 0px" });
+  revealEls.forEach(function(el){ io.observe(el); });
+  /* Safety net: nothing stays hidden if the observer never fires. */
+  window.setTimeout(revealAll, 1400);
+ } else {
+  revealAll();
+ }
+
+ /* ---------- Filters ---------- */
+ var chips = document.querySelectorAll(".chip");
+ var cards = document.querySelectorAll(".card");
+ var empty = document.getElementById("empty");
+ chips.forEach(function(chip){
+  chip.addEventListener("click", function(){
+   chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+   chip.setAttribute("aria-pressed","true");
+   var f = chip.getAttribute("data-filter");
+   var visible = 0;
+   cards.forEach(function(card){
+    var show = (f === "all") || (card.getAttribute("data-tags") || "").split(" ").indexOf(f) !== -1;
+    card.hidden = !show;
+    if (show) { visible++; card.classList.add("in"); }
+   });
+   empty.hidden = visible !== 0;
+  });
+ });
+
+ /* ---------- Detail overlay ---------- */
+ var overlay = document.getElementById("overlay");
+ var ovIdx = document.getElementById("ovIdx");
+ var ovTitle = document.getElementById("ovTitle");
+ var ovSector = document.getElementById("ovSector");
+ var ovTags = document.getElementById("ovTags");
+ var ovStory = document.getElementById("ovStory");
+ var ovContrib = document.getElementById("ovContrib");
+ var ovContribText = document.getElementById("ovContribText");
+ var ovGallery = document.getElementById("ovGallery");
+ var prevBtn = document.getElementById("prevBtn");
+ var nextBtn = document.getElementById("nextBtn");
+ var prevName = document.getElementById("prevName");
+ var nextName = document.getElementById("nextName");
+ var closeBtn = document.getElementById("closeBtn");
+ var ovMore = document.getElementById("ovMore");
+ var carTrack = document.getElementById("carTrack");
+ var carCount = document.getElementById("carCount");
+ var carPrev = document.getElementById("carPrev");
+ var carNext = document.getElementById("carNext");
+ var current = null;
+ var lastFocus = null;
+
+ /* ---------- Extra carousel ---------- */
+ function carStep(){
+  var slide = carTrack.querySelector(".car-slide");
+  if (!slide) return 320;
+  return slide.getBoundingClientRect().width + 18;
+ }
+ function carUpdate(){
+  var total = carTrack.children.length;
+  if (!total) return;
+  var idx = Math.round(carTrack.scrollLeft / carStep());
+  if (idx < 0) idx = 0;
+  if (idx > total - 1) idx = total - 1;
+  carCount.textContent = (idx + 1) + " / " + total;
+  var max = carTrack.scrollWidth - carTrack.clientWidth - 4;
+  carPrev.disabled = carTrack.scrollLeft <= 4;
+  carNext.disabled = carTrack.scrollLeft >= max;
+ }
+ carPrev.addEventListener("click", function(){
+  carTrack.scrollBy({ left: -carStep(), behavior: "smooth" });
+ });
+ carNext.addEventListener("click", function(){
+  carTrack.scrollBy({ left: carStep(), behavior: "smooth" });
+ });
+ carTrack.addEventListener("scroll", function(){
+  window.requestAnimationFrame(carUpdate);
+ }, { passive: true });
+
+ function renderCarousel(c){
+  carTrack.innerHTML = "";
+  var extras = c.extras || [];
+  ovMore.hidden = extras.length === 0;
+  if (!extras.length) return;
+  extras.forEach(function(img, i){
+   var fig = document.createElement("figure");
+   fig.className = "car-slide" + (img.kind === "tall" ? " tall" : "");
+   var ph = document.createElement("div");
+   ph.className = "ph";
+   var im = document.createElement("img");
+   im.src = img.src;
+   im.alt = img.alt;
+   im.loading = "lazy";
+   ph.appendChild(im);
+   fig.appendChild(ph);
+   if (img.caption) {
+    var cap = document.createElement("figcaption");
+    var num = document.createElement("span");
+    num.className = "n";
+    num.textContent = ("0" + (i + 1)).slice(-2);
+    cap.appendChild(num);
+    cap.appendChild(document.createTextNode(img.caption));
+    fig.appendChild(cap);
+   }
+   carTrack.appendChild(fig);
+  });
+  carTrack.scrollLeft = 0;
+  carUpdate();
+  window.setTimeout(carUpdate, 350);
+ }
+
+ function renderCase(id){
+  var c = CASES[id];
+  if (!c) return;
+  current = id;
+  ovIdx.textContent = c.idx;
+  ovTitle.textContent = c.name;
+  ovSector.textContent = c.sector;
+  ovTags.textContent = c.tags;
+  ovStory.innerHTML = "";
+  (c.story || []).forEach(function(par){
+   var para = document.createElement("p");
+   para.textContent = par;
+   ovStory.appendChild(para);
+  });
+  ovStory.hidden = !(c.story && c.story.length);
+  ovContribText.textContent = c.contribution || "";
+  ovContrib.hidden = !c.contribution;
+  ovGallery.innerHTML = "";
+  c.images.forEach(function(img, i){
+   var fig = document.createElement("figure");
+   if (img.kind) fig.className = img.kind;
+   var im = document.createElement("img");
+   im.src = img.src;
+   im.alt = img.alt;
+   im.loading = "lazy";
+   fig.appendChild(im);
+   if (img.caption) {
+    var cap = document.createElement("figcaption");
+    var num = document.createElement("span");
+    num.className = "n";
+    num.textContent = ("0" + (i + 1)).slice(-2);
+    cap.appendChild(num);
+    cap.appendChild(document.createTextNode(img.caption));
+    fig.appendChild(cap);
+   }
+   ovGallery.appendChild(fig);
+  });
+  renderCarousel(c);
+  var i = ORDER.indexOf(id);
+  var prev = CASES[ORDER[(i - 1 + ORDER.length) % ORDER.length]];
+  var next = CASES[ORDER[(i + 1) % ORDER.length]];
+  prevName.textContent = prev.name;
+  nextName.textContent = next.name;
+  overlay.scrollTop = 0;
+ }
+
+ function openCase(id, trigger){
+  renderCase(id);
+  lastFocus = trigger || null;
+  overlay.hidden = false;
+  /* force reflow so the transition runs */
+  void overlay.offsetWidth;
+  overlay.classList.add("open");
+  document.body.classList.add("locked");
+  closeBtn.focus();
+ }
+
+ function closeCase(){
+  overlay.classList.remove("open");
+  document.body.classList.remove("locked");
+  window.setTimeout(function(){ overlay.hidden = true; }, 320);
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+ }
+
+ cards.forEach(function(card){
+  card.addEventListener("click", function(){
+   openCase(card.getAttribute("data-case"), card);
+  });
+ });
+ closeBtn.addEventListener("click", closeCase);
+ prevBtn.addEventListener("click", function(){
+  var i = ORDER.indexOf(current);
+  renderCase(ORDER[(i - 1 + ORDER.length) % ORDER.length]);
+ });
+ nextBtn.addEventListener("click", function(){
+  var i = ORDER.indexOf(current);
+  renderCase(ORDER[(i + 1) % ORDER.length]);
+ });
+ document.addEventListener("keydown", function(e){
+  if (overlay.hidden) return;
+  if (e.key === "Escape") closeCase();
+  else if (e.key === "ArrowLeft") prevBtn.click();
+  else if (e.key === "ArrowRight") nextBtn.click();
+ });
+})();
+</script>
+</body>
+</html>
